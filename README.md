@@ -1,25 +1,54 @@
-
 # Number Theory Toolkit
 
-A collection of Python implementations of fundamental algorithms in number theory.
+A collection of Python implementations of fundamental algorithms in number theory and modular arithmetic.
 
-## Contents
+## Overview
 
-- Euclidean Algorithm
-- Extended Euclidean Algorithm
-- Bézout's Identity
-- Prime Number Generation
-- Chinese Remainder Theorem calculator
+This project explores the computational implementation of mathematical algorithms, focusing on integer arithmetic, divisibility, modular equations and prime numbers.
 
-## Motivation
+The main objective is to translate mathematical concepts into functional Python programs, developing an understanding of both their mathematical foundations and computational implementation. 
 
-This project was developed to explore the computational implementation of mathematical algorithms, particularly those related to number theory and modular arithmetic.
+
+## Implemented Algorithms
+
+### 1. Euclidean Algorithm
+An implementation of the Euclidean algorithm for calculating the greatest common divisor (GCD) of two integers.
+
+### 2. Extended Euclidean Algorithm
+An extension of the Euclidean algorithm that calculates Bézout coefficients, finding integers \(x\) and \(y\) satisfying:
+
+\[
+ax+by=\gcd(a,b)
+\]
+
+### 3. Modular Arithmetic
+Implementations exploring modular equations and their solutions, using the Extended Euclidean Algorithm and Bézout's identity.
+
+### 4. Chinese Remainder Theorem
+A modular equations calculator based on the Chinese Remainder Theorem, exploring the conditions under which systems of congruences admit solutions.
+
+### 5. Prime Number Generation
+A Python implementation for generating lists of prime numbers.
 
 ## Technologies
 
-- Python
-- Tkinter
+- **Python** – Algorithm implementation and mathematical computations.
+- **Tkinter** – Graphical user interface for the modular equations calculator.
 
-## Project status
+## Project Development
 
-Initial implementation. Some algorithms and calculator features are still under development.
+This repository is an ongoing personal programming project developed alongside my undergraduate studies in Physics.
+
+The implementations are progressively being tested and improved, with particular attention to mathematical correctness, computational efficiency and code organisation.
+
+## Future Improvements
+
+- Improve input validation and error handling.
+- Extend the handling of modular equations with multiple solutions.
+- Add systematic testing of algorithm implementations.
+- Improve the graphical interface of the calculator.
+- Expand the collection of number theory algorithms.
+
+---
+
+*Developed as an independent exploration of mathematical algorithms and their computational applications.*

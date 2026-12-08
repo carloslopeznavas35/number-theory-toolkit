@@ -15,14 +15,14 @@ while True: #loop is used so the numbers aren't the same
     except ValueError:
         print('Introduce a valid input.')
 
-#reorganitation of the variables
+#reorganization of the variables
 if a>b:
     d=b
 else:
     d=a
     a=b
 
-#euclides algorithm
+#euclidean algorithm
 while a%d!=0:
     L.append(a)
     b=a%d

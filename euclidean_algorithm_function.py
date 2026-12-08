@@ -1,5 +1,5 @@
 #function to be exported (without checkings)
-def euclides_algorithm(a,b):
+def euclidean_algorithm(a,b):
     if a>b:
         u=a
         v=b

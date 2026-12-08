@@ -1,5 +1,5 @@
 primes = []
-
+#the range can be changed in order to get a bigger list of primes numbers
 for p in range(2, 20000):
     s = 2
     is_prime = True

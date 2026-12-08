@@ -1,4 +1,4 @@
-def extended_euclides(a, b):
+def extended_euclidean(a, b):
     """Return (g, x, y) such that a*x + b*y = g = gcd(a, b)."""
     old_r, r = a, b
     old_x, x = 1, 0

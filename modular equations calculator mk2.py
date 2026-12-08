@@ -1,7 +1,5 @@
 import re
 
-from extended_euclides_function import extended_euclides
-
 
 #input parsing
 def parse_side(side):
@@ -40,14 +38,67 @@ def parse_equation(text):
     a_r, b_r = parse_side(right)
     return a_l - a_r, b_l, b_r, m   # a*x + b ≡ c   (everything with x moved to the left)
 
+#extended Euclides algorithm
+#function to be exported (without checkings)
+#returns x, y such that  gcd(a,b) = (a)*(x) + (b)*(y)   (a and b must be integers greater than 0)
+def extended_euclidean(a, b):
 
+    #variables definition
+    d=0
+    x=0
+    y=1
+    z=0
+    L=[0]
+
+    #remember if the first number is the bigger one, to return the factors in the same order
+    a_is_bigger = a>b
+
+    #reorganitation of the variables
+    if a>b:
+        d=b
+    else:
+        d=a
+        a=b
+
+    #if the smaller number divides the bigger one the gcd is the smaller number: d = (d)*(1) + (a)*(0)
+    if a%d==0:
+        x=1
+        y=0
+
+    else:
+        #euclides algorithm
+        while a%d!=0:
+            L.append(a)
+            b=a%d
+            a=d
+            d=b
+
+        #finding the decomposition and bezout's factors
+        b=L.pop()
+        x=(d-b)//a
+
+        while L[-1]!=0:
+            z=x
+            x=y
+            y=(L[-1]-a)//b
+            a=b
+            b=L.pop()
+            x=x-y*z
+            y=z
+
+    #at this point x is the factor of the smaller number and y the factor of the bigger one
+    if a_is_bigger:
+        return y, x
+    else:
+        return x, y
+    
 # solving
 def solve(a, b, c, m):
     m = abs(m)
     c = (c - b) % m          # now:  a*x ≡ c (mod m)
     a = a % m
 
-    g, inv, _ = extended_euclides(a, m)   # a*inv + m*_ = g = gcd(a, m)
+    g, inv, _ = extended_euclidean(a, m)   # a*inv + m*_ = g = gcd(a, m)
 
     if c % g != 0:
         return ('none',)

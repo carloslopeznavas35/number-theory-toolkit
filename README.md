@@ -48,6 +48,7 @@ The implementations are progressively being tested and improved, with particular
 - Add systematic testing of algorithm implementations.
 - Improve the graphical interface of the calculator.
 - Expand the collection of number theory algorithms.
+- Create a new calculator version doing a correct implementation of Tkinter, based on the structure of the second version and correcting the implementation of Tkinter from the first version.
 
 ---
 

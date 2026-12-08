@@ -1,10 +1,104 @@
 import tkinter as tk
-import extended_euclides_algorithm_bezouts_factors_without_checkings as extended_wo_check
-import euclides_algorithm_function as euclids_wo_checks
 
 #MISSING: -Only one solution is given when it can have multiple solutions
 #         -checkings for a and b (left and mod) being equal
 #         -return message if the input arent integers  
+
+def extended_euclidean_algorithm_bezouts_factors_without_checkings(a, b):
+    #variables definition
+    a=0
+    b=0
+    d=0
+    x=0
+    y=1
+    z=0
+    L=[0]
+
+    #reorganitation of the variables
+    if a>b:
+        d=b
+    else:
+        d=a
+        a=b
+
+    #euclidean algorithm
+    while a%d!=0:
+        L.append(a)
+        b=a%d
+        a=d
+        d=b
+
+    #finding the decomposition and bezout's factors
+    b=L.pop()
+    x=(d-b)/a
+
+    while L[-1]!=0:
+        z=x
+        x=y
+        y=(L[-1]-a)/b
+        a=b
+        b=L.pop()
+        x=x-y*z
+        y=z
+
+    x=int(x)
+    y=int(y)
+
+    #final descomposition
+    return x, y
+
+#function to be exported (without checkings)
+#returns x, y such that  gcd(a,b) = (a)*(x) + (b)*(y)   (a and b must be integers greater than 0)
+def extended_euclidean_algorithm(a, b):
+
+    #variables definition
+    d=0
+    x=0
+    y=1
+    z=0
+    L=[0]
+
+    #remember if the first number is the bigger one, to return the factors in the same order
+    a_is_bigger = a>b
+
+    #reorganitation of the variables
+    if a>b:
+        d=b
+    else:
+        d=a
+        a=b
+
+    #if the smaller number divides the bigger one the gcd is the smaller number: d = (d)*(1) + (a)*(0)
+    if a%d==0:
+        x=1
+        y=0
+
+    else:
+        #euclides algorithm
+        while a%d!=0:
+            L.append(a)
+            b=a%d
+            a=d
+            d=b
+
+        #finding the decomposition and bezout's factors
+        b=L.pop()
+        x=(d-b)//a
+
+        while L[-1]!=0:
+            z=x
+            x=y
+            y=(L[-1]-a)//b
+            a=b
+            b=L.pop()
+            x=x-y*z
+            y=z
+
+    #at this point x is the factor of the smaller number and y the factor of the bigger one
+    if a_is_bigger:
+        return y, x
+    else:
+        return x, y
 
 def calculate():
 
@@ -22,12 +116,12 @@ def calculate():
     while right>mod:
         right=right-mod
 
-    gcd_left_mod = euclids_wo_checks.euclides_algorithm(left, mod)
+    gcd_left_mod = euclids_wo_checks.euclidean_algorithm(left, mod)
     if right%gcd_left_mod!=0:
         no_solution_message.config(text='The equation does not have solution.')
         return
 
-    mult_inverse_0, mult_inverse_1=extended_wo_check.extended_euclides_algorithm_bezouts_factors_without_checkings(left, mod)
+    mult_inverse_0, mult_inverse_1=extended_wo_check.extended_euclidean_algorithm_bezouts_factors_without_checkings(left, mod)
 
     if gcd_left_mod!=1:
         if (mult_inverse_0*left)%mod==1:
